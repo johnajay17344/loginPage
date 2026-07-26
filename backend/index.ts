@@ -1,29 +1,22 @@
-import express, { Application } from "express";
-import mongoose from "mongoose";
-import cors from "cors";
-import path from "path";
-import auth from "./routes/auth";
 import dotenv from "dotenv"
-dotenv.config({ path: path.join(__dirname,".", ".env") });
+import app from "./app"
+import { connectDB } from "./config/db";
+import path  from "path";
 
+dotenv.config({ path: path.join(__dirname, ".", ".env") });
 
-
-const app: Application = express();
 const PORT = process.env.PORT || 3000;
-app.use(express.json()); // middleware
-app.use(cors()); // allows frontend to communicate with backend
-app.use("/api/auth", auth);
 
-
-//connecting to database hense starting the server
-mongoose
-  .connect(process.env.MONGODB_URI as string)
-  .then(() => {
-    app.listen(PORT, () => {
-      console.log(`Server is running on ${PORT}`);
-    });
-  })
-  .catch((err) => {
-    console.log("Database not connected", err.message);
+const startserver=async()=>{
+  try{
+    await connectDB();
+    console.log(`database is connected successfully`);
+    app.listen(PORT,()=>{
+      console.log(`server is listening on port:${PORT}`);
+    })
+  }catch(error){
+    console.log(`connection to server failed`);
     process.exit(1);
-  });
+  }
+}
+startserver()

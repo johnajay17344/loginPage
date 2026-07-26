@@ -1,10 +1,12 @@
-import { Schema, model } from "mongoose"
-export interface IUser{
+import { Document, Schema, model } from "mongoose"
+
+export interface IUser extends Document{
     email:string
     password:string
     username:string
-    createdAt:Date
+    createdAt?:Date
 }
+
 const userschema = new Schema<IUser>({
     email: { 
         type: String,
@@ -25,5 +27,5 @@ const userschema = new Schema<IUser>({
         default:Date.now,
     }
 })
-// at the bottom
+
 export const User = model<IUser>("User", userschema)
